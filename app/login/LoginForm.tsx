@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 export default function LoginForm() {
   const searchParams = useSearchParams();
   const callbackUrl = searchParams?.get("callbackUrl") || "/dashboard";
-  const error = searchParams?.get("error");
+  // const error = searchParams?.get("error");
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-zinc-50 px-4 dark:bg-zinc-950">
@@ -16,12 +16,12 @@ export default function LoginForm() {
         <p className="mt-2 text-center text-sm text-zinc-500 dark:text-zinc-400">
           Sign in to continue
         </p>
-        {error === "google" && (
+        {/* {error === "google" && (
           <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-center text-sm text-amber-800 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
             Google sign-in failed. In Google Cloud Console, add this exact URL under your OAuth client’s <strong>Authorized redirect URIs</strong>:<br />
             <code className="mt-1 block break-all text-xs">http://localhost:3000/api/auth/callback/google</code>
           </p>
-        )}
+        )} */}
         <a
           href={`/api/auth/signin/google?callbackUrl=${encodeURIComponent(
             callbackUrl,
